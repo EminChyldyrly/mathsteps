@@ -65,7 +65,7 @@ def parse_matrix(text: str) -> Matrix:
     if not rows:
         raise ValueError("пустая матрица")
     m = [[to_fraction(x) for x in r.replace(",", " ").split()] for r in rows]
-    if any(len(r) != len(m[0]) for r in m):
+    if not m[0] or any(len(r) != len(m[0]) for r in m):
         raise ValueError("строки матрицы разной длины")
     return m
 
