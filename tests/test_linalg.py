@@ -221,3 +221,11 @@ class InverseAndRankTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MatrixParserTests(unittest.TestCase):
+    def test_separator_only_row_is_invalid(self):
+        from mathsteps.core import parse_matrix
+
+        with self.assertRaises(ValueError):
+            parse_matrix(",,,")
